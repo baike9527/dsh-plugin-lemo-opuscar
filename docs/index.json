@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Lemo-Opuscar for DSH",
+    "zh": "Lemo-Opuscar 影片工坊（DSH 版）"
+  },
+  "description": {
+    "en": "99 code-made film styles with a frame-by-frame render pipeline, as DSH tools + skill.",
+    "zh": "99 种「用代码做片子」的风格，配逐帧渲染管线，接成 DSH 工具与 skill。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-lemo-opuscar",
+      "title": {
+        "en": "Lemo-Opuscar",
+        "zh": "Lemo-Opuscar 影片工坊"
+      },
+      "description": {
+        "en": "Pick one of 99 film styles, bring your story, and the agent makes the film entirely in code: Canvas/WebGL pages rendered frame by frame, TTS voice, original score, ffmpeg mix. 11 tools plus a runtime skill.",
+        "zh": "挑一个风格、带上你的故事，agent 用代码把整支片做出来：Canvas/WebGL 逐帧渲染、TTS 配音、原创配乐、ffmpeg 混流。11 个工具 + 运行时 skill。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMwYzBhMDkiLz48cmVjdCB4PSIxMCIgeT0iMjYiIHdpZHRoPSIxOCIgaGVpZ2h0PSI0IiBmaWxsPSIjZjJmMGVhIi8+PHJlY3QgeD0iMTAiIHk9IjM0IiB3aWR0aD0iMjYiIGhlaWdodD0iNCIgZmlsbD0iI2ZmNWEwMCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQiIGZpbGw9IiNmMmYwZWEiIG9wYWNpdHk9IjAuNSIvPjwvc3ZnPg==",
+      "author": "baike9527",
+      "homepage": "https://github.com/baike9527/dsh-plugin-lemo-opuscar#readme",
+      "repository": {
+        "url": "https://github.com/baike9527/dsh-plugin-lemo-opuscar"
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796220000,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/baike9527/dsh-plugin-lemo-opuscar",
+            "commit": "c38cb15d0c4e6c52e4d7f11ee5a3d4168811c2af"
+          },
+          "engines": {
+            "dsh": ">=0.2.0 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}
