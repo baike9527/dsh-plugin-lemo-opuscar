@@ -109,7 +109,7 @@ dsh-plugin-lemo-opuscar/
 
 - GitHub：<https://github.com/baike9527/dsh-plugin-lemo-opuscar>
 - 版本：v0.1.1（tag 已推送）
-- 发布包：仓库根 `dsh-plugin-lemo-opuscar-0.1.1.zip`（`git archive` 产物，9.6MB）
+- 发布包：Releases 的 `v0.1.1` 附件 `dsh-plugin-lemo-opuscar-0.1.1.zip`（`git archive` 产物，9.6MB）
 
 想被 DSH 插件市场索引：`package.json` 不能是 `private`（当前不是），且能解析到 `dsh.bundle`（当前指向 `./cordis.patch.yml`）。
 
