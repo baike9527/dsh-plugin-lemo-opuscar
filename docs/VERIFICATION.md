@@ -79,6 +79,34 @@ PLAYWRIGHT_CHROME=... node core/render/video.mjs <project> --fps 24 --workers 3
 1. **首版 scaffold 模板标题超宽被裁**（中英混排 31 字符直接画出画面外）——已加按宽度自适应缩字号（`measureText` 循环），修后静帧完整。
 2. **mux.sh 依赖 ffprobe**，而本机 ffmpeg 是单文件构建（无 ffprobe）→ `ffmpeg and ffprobe are needed` 直接失败。已在 `opuscar_mux` 加降级路径：检测不到 ffprobe 时用 ffmpeg 直混（单遍 loudnorm −14 LUFS / TP −1.2、固定 48kHz），并在 `opuscar_doctor` 里显式报 ffprobe 状态。
 
+## 2.6 配音档（Python venv / edge-tts / faster-whisper，2026-12-02 实测）
+
+装法（Python **3.12**，不是 3.14 —— 上游 requirements-voice.txt 明写 kokoro-onnx 只支持 3.11–3.13）：
+
+```sh
+py -3.12 -m venv library/.venv
+library/.venv/Scripts/python.exe -m pip install --no-cache-dir \
+  -i https://pypi.tuna.tsinghua.edu.cn/simple \
+  -r library/requirements.txt -r library/requirements-voice.txt
+```
+
+实测装 45 个包、venv 516MB（numpy 2.5.5 / scipy 1.18.1 / kokoro-onnx 0.6.1 / onnxruntime 1.32.0 / faster-whisper 1.2.1 / ctranslate2 4.9.1 / av 18.1.1 / edge-tts 7.4.2）。
+
+| 环节 | 结果 |
+|---|---|
+| 中文 TTS（edge-tts，zh-CN-YunxiNeural） | 27 字一句 → **5.073s** wav（24kHz mono，自动裁静音），联网可用 |
+| ASR 回读校验（faster-whisper base） | 该句 **mismatches: 0, exit 0** |
+| 短句反例（3.6s「用代码做的片子，先看版式，再谈动效。」） | **similarity 0.533 < 0.92 → fail**（听成「偏子…再谈笑」） |
+| 配音混进成片 | 旁白 + 底乐 amix → 10.00s / 1920×1080 / h264+aac 48kHz / −14.9 LUFS |
+
+结论：链路通，但**短句是幻觉高发区**——base 模型对 3–4 秒中文会听错同音词。工程规则：①短句换 small/medium 档，或在 lines.json 用 asr 字段写「模型听到的样子」；②校验优先用长句（27 字一次过）。
+
+三个环境坑（表现为「卡住/失败」，与代码无关）：
+
+1. **pip 在坏缓存目录上静默挂死**：本机 PIP_CACHE_DIR=H:\app-cache\pip-cache 写入被拒，pip 拿到索引页后就停（-v 可见 GET 200 之后无输出）。加 --no-cache-dir 立刻恢复。
+2. **HF_HOME 必须是 Windows 路径**：传 /h/trae/... 会被解释成 H:\h\trae\... → WinError 5。
+3. **默认 HF 缓存目录 H:\AI_Cache 不可写**（ACL），必须 HF_HOME=H:/… 指到可写目录；镜像用 HF_ENDPOINT=https://hf-mirror.com。
+
 ## 3. 未验证项（诚实清单）
 
 | 项 | 状态 | 原因 |
