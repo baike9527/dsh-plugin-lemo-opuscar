@@ -16,6 +16,13 @@
 ## 安装
 
 ```sh
+# 直接从 GitHub 装（推荐）
+dsh plugin --profile <你的profile> add https://github.com/baike9527/dsh-plugin-lemo-opuscar
+```
+
+本地目录安装：
+
+```sh
 # 1) 依赖自检 + 装库内 node 依赖（playwright-core、three；不下载浏览器）
 node scripts/setup.mjs
 # 需要配音/配乐时再建 Python venv（numpy/scipy/soundfile…）
@@ -98,20 +105,13 @@ dsh-plugin-lemo-opuscar/
 └── library/              # vendored 上游（代码 MIT，文档 CC BY-NC）
 ```
 
-## 发布到 GitHub
+## 仓库
 
-本机没有 GitHub 凭据（无 gh CLI、无 token、`~/.git-credentials` 为空），所以仓库已本地初始化并提交，推送需要你补一步凭据：
+- GitHub：<https://github.com/baike9527/dsh-plugin-lemo-opuscar>
+- 版本：v0.1.1（tag 已推送）
+- 发布包：仓库根 `dsh-plugin-lemo-opuscar-0.1.1.zip`（`git archive` 产物，9.6MB）
 
-```sh
-cd dsh-plugin-lemo-opuscar
-# 1) 在 GitHub 网页建一个空仓库（不要勾 README/gitignore）
-# 2) 接上远端并推送（首次会要求账号 + Personal Access Token 作为密码）
-git remote add origin https://github.com/<你的账号>/dsh-plugin-lemo-opuscar.git
-git branch -M main
-git push -u origin main
-```
-
-想被 DSH 插件市场索引：仓库根 `package.json` 不要加 `"private": true`（当前就没有），且要能解析到 `dsh.bundle`。
+想被 DSH 插件市场索引：`package.json` 不能是 `private`（当前不是），且能解析到 `dsh.bundle`（当前指向 `./cordis.patch.yml`）。
 
 ## 致谢
 
