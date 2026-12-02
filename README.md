@@ -111,7 +111,20 @@ dsh-plugin-lemo-opuscar/
 - 版本：v0.1.1（tag 已推送）
 - 发布包：Releases 的 `v0.1.1` 附件 `dsh-plugin-lemo-opuscar-0.1.1.zip`（`git archive` 产物，9.6MB）
 
-想被 DSH 插件市场索引：`package.json` 不能是 `private`（当前不是），且能解析到 `dsh.bundle`（当前指向 `./cordis.patch.yml`）。
+## 插件市场（Discover）
+
+DSH **不内置任何索引源**：市场里的内容来自你手动添加的 index.json。本仓库已生成并托管符合 format 1 的索引：
+
+```
+https://baike9527.github.io/dsh-plugin-lemo-opuscar/index.json
+```
+
+用法：插件页 → **实验性插件** → 打开 **自定义插件索引** → **发现** → **添加索引源** → 填上面的 URL → 搜 `lemo-opuscar` 安装。
+
+索引里这条 `source` 是 git + commit（`c38cb15…`，与 tag v0.1.1 一致），DSH 按 `git+<url>.git#<commit>` 安装。
+仓库满足收录条件：public、`package.json` 非 `private`、声明 `dsh.bundle`、有 `vX.Y.Z` 标签、`engines.dsh` 在支持区间。
+
+**本机注意**：这台机器匿名 `git clone` 到 GitHub 不稳定（实测 `fatal: early EOF`），在本机点市场安装可能拉不下来；本地 link 安装不受影响。想彻底摆脱就把包发到 npm，索引改成 `"source": { "type": "npm" }`（npm 源本机实测可达）。社区市场 `dsh-plugin`（23000+ 索引）只收 npm 包，不发 npm 不会出现在那里。
 
 ## 致谢
 
