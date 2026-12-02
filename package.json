@@ -13,6 +13,7 @@
   "files": ["lib", "skills", "scripts", "library", "cordis.patch.yml", "README.md", "NOTICE.md", "LICENSE"],
   "scripts": {
     "check": "node --check lib/index.js",
+    "smoke": "node scripts/smoke.mjs",
     "setup": "node scripts/setup.mjs"
   },
   "engines": { "dsh": ">=0.2.0 <0.4.0", "node": ">=20" },
