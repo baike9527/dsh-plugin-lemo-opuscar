@@ -54,11 +54,37 @@ dump-config 输出末尾：
 
 同一份 bundle 已装进 `web` profile（247 个插件条目，我们的层追加在末尾，未破坏原有层）。
 
+## 2.5 真实出片（2026-12-02 根沙箱放开后实测）
+
+环境：Windows + 系统 Chrome 152（`PLAYWRIGHT_CHROME` 指向 chrome.exe，不下载 Playwright 浏览器）。
+
+```sh
+PLAYWRIGHT_CHROME=... node core/render/still.mjs <project> 1.5     # → stills/t_1.5.jpg 236ms
+PLAYWRIGHT_CHROME=... node core/render/readcheck.mjs <project>     # OK title 31 chars need 5.28s got 10.00s
+PLAYWRIGHT_CHROME=... node core/render/video.mjs <project> --fps 24 --workers 3
+# → done out/video.mp4 240 frames 6s
+```
+
+实测结果：
+
+| 项 | 值 |
+|---|---|
+| 静帧 | 1920×1080 JPEG，236ms/张 |
+| 可读性检查 | 通过（31 字符需要 5.28s，实际停留 10.00s） |
+| 整片渲染 | 240 帧 / 10.00s / 24fps / h264 / 221KB，6 秒跑完（3 worker） |
+| 混流（ffprobe 缺失 → 插件降级为 ffmpeg 直混） | 10.00s / 1920×1080 / h264 + aac 48kHz / 0.4MB |
+
+过程中修掉两个真实缺陷：
+
+1. **首版 scaffold 模板标题超宽被裁**（中英混排 31 字符直接画出画面外）——已加按宽度自适应缩字号（`measureText` 循环），修后静帧完整。
+2. **mux.sh 依赖 ffprobe**，而本机 ffmpeg 是单文件构建（无 ffprobe）→ `ffmpeg and ffprobe are needed` 直接失败。已在 `opuscar_mux` 加降级路径：检测不到 ffprobe 时用 ffmpeg 直混（单遍 loudnorm −14 LUFS / TP −1.2、固定 48kHz），并在 `opuscar_doctor` 里显式报 ffprobe 状态。
+
 ## 3. 未验证项（诚实清单）
 
 | 项 | 状态 | 原因 |
 |---|---|---|
-| 真实出片（still / render / mux / tts） | **未验证** | 本会话沙箱禁止 Node 再派生进程：`spawnSync ffmpeg EPERM`、`spawnSync node EPERM`（`ops_bash` 能跑外部命令，Node 子进程不能）。工具代码在真实宿主上才可执行。 |
+| 配音（TTS/ASR）与配乐（sampler/pluck） | **未验证** | 需要 `node scripts/setup.mjs --python` 建 .venv（numpy/scipy + faster-whisper），本机 Python 3.14 轮子风险未排除；中文 TTS 还需联网 edge-tts。 |
+| 3D 风格（three.js / WebGL2 后处理） | **未验证** | 本轮只跑了 2D Canvas 模板；系统 Chrome 的 GPU 后端与 headless shell 行为不同。 |
 | 在真实 DSH 会话里由模型调用工具 | **未验证** | `dsh --profile lemo-test headless …` 无 LLM 层，启动后挂住超过 120 秒，已按两次熔断放弃。 |
 | 非 Claude 模型复现风格质量 | **未验证** | 上游自己声明只对 Claude（effort=high）调过。 |
 | GitHub 推送 | **未执行** | 本机无 GitHub 凭据（无 gh CLI、无 token、无 credential.helper、`~/.ssh/config` 读取被安全网拦）。 |
