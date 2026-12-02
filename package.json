@@ -10,7 +10,7 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
-  "files": ["lib", "skills", "scripts", "cordis.patch.yml", "README.md", "NOTICE.md", "LICENSE"],
+  "files": ["lib", "skills", "scripts", "library", "cordis.patch.yml", "README.md", "NOTICE.md", "LICENSE"],
   "scripts": {
     "check": "node --check lib/index.js",
     "setup": "node scripts/setup.mjs"
